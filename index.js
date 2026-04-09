@@ -1,9 +1,9 @@
 const express = require('express');
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 app.use(express.text());
 app.use(express.json());
-const PORT = process.env.PORT || 3000;
 
 // Заголовок для всех маршрутов
 app.use((req, res, next) => {
@@ -80,10 +80,6 @@ app.get('/fetch/', (req, res) => {
 </html>`);
 });
 
-app.listen(PORT, () => {
-  console.log(`Server started on port ${PORT}`);
-});
-
 app.all('/result4/', (req, res) => {
   res.type('application/json');
 
@@ -96,4 +92,10 @@ app.all('/result4/', (req, res) => {
     'x-body': bodyData
   });
 });
+
+app.listen(PORT, () => {
+  console.log(`Server started on port ${PORT}`);
+});
+
+
 
