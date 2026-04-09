@@ -90,6 +90,40 @@ app.all('/result4/', (req, res) => {
   });
 });
 
+// ===== ЗАДАНИЕ 5 =====
+
+// Часть A — маршрут /DDMMYY
+app.get('/:ddmmyy(\\d{6})', (req, res) => {
+
+  const now = new Date();
+
+  const day = String(now.getDate()).padStart(2, '0');
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const year = now.getFullYear();
+
+  res.json({
+    date: `${day}-${month}-${year}`,
+    login: 'ayham'
+  });
+
+});
+
+// Часть B — переворот строки
+app.get('/api/rv/:text([a-z]+)', (req, res) => {
+
+  const text = req.params.text;
+
+  const reversed =
+    text
+      .split('')
+      .reverse()
+      .join('');
+
+  res.type('text/plain; charset=utf-8');
+  res.send(reversed);
+
+});
+
 app.listen(PORT, () => {
   console.log(`Server started on port ${PORT}`);
 });
