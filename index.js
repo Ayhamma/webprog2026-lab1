@@ -2,8 +2,7 @@ const express = require('express');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-app.use(express.text());
-app.use(express.json());
+app.use(express.text({ type: '*/*' }));;
 
 // Заголовок для всех маршрутов
 app.use((req, res, next) => {
@@ -81,10 +80,8 @@ app.get('/fetch/', (req, res) => {
 });
 
 app.all('/result4/', (req, res) => {
-  res.type('application/json');
-
   const xTestHeader = req.headers['x-test'] || '';
-  const bodyData = req.body || '';
+  const bodyData = typeof req.body === 'string' ? req.body : '';
 
   res.json({
     message: 'ayham',
