@@ -1,11 +1,23 @@
 const express = require('express');
 
 const app = express();
+app.use(express.text());
+app.use(express.json());
 const PORT = process.env.PORT || 3000;
 
 // Заголовок для всех маршрутов
 app.use((req, res, next) => {
   res.set('Access-Control-Allow-Origin', '*');
+  res.set('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+  res.set(
+    'Access-Control-Allow-Headers',
+    'x-test,ngrok-skip-browser-warning,Content-Type,Accept,Access-Control-Allow-Headers'
+  );
+
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(200);
+  }
+
   next();
 });
 
@@ -70,5 +82,18 @@ app.get('/fetch/', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Server started on port ${PORT}`);
+});
+
+app.all('/result4/', (req, res) => {
+  res.type('application/json');
+
+  const xTestHeader = req.headers['x-test'] || '';
+  const bodyData = req.body || '';
+
+  res.json({
+    message: 'ayham',
+    'x-result': xTestHeader,
+    'x-body': bodyData
+  });
 });
 
